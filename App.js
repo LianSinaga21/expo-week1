@@ -1,36 +1,32 @@
 import React from "react";
-import { ScrollView, View } from "react-native";
-import { Provider as PaperProvider, Card, Title, Paragraph, Avatar } from "react-native-paper";
-import userData from "./data.json";
-import styles from "./AppStyle";
+import { NavigationContainer } from "@react-navigation/native";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
+
+import Home from "./home";
+import UserList from "./userList";
+import Profile from "./profile";
+import Email from "./email";
+
+const Stack = createNativeStackNavigator();
 
 export default function App() {
   return (
-    <PaperProvider>
-      <ScrollView style={styles.screen}>
+    <NavigationContainer>
+      <Stack.Navigator>
 
-        <Title style={styles.title}>User List</Title>
+        <Stack.Screen name="Home" component={Home} />
 
-        {userData.map((users, index) => (
-          <Card style={styles.card} key={index}>
-            <Card.Content style={{ flexDirection: "row", alignItems: "center" }}>
-              
-              <Avatar.Image 
-                size={60} 
-                source={{ uri: users.photo_url }} 
-                style={{ marginRight: 15 }}
-              />
+        <Stack.Screen
+          name="UserList"
+          component={UserList}
+          options={{ title: "User List" }}
+        />
 
-              <View>
-                <Title style={styles.boldText}>{users.name}</Title>
-                <Paragraph>{users.email}</Paragraph>
-              </View>
+        <Stack.Screen name="Profile" component={Profile} />
 
-            </Card.Content>
-          </Card>
-        ))}
+        <Stack.Screen name="Email" component={Email} />
 
-      </ScrollView>
-    </PaperProvider>
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 }
